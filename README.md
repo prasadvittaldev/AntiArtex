@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="AntiArtex" width="440">
+</p>
+
 # AntiArtex
 
 A **log-based judge** that reads a client's recent HTTP requests from an nginx
