@@ -1,0 +1,32 @@
+AntiArtex
+Copyright 2026 prasadvittaldev
+
+Licensed under the Apache License, Version 2.0 (the "License"); see the LICENSE
+file. Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND.
+
+---------------------------------------------------------------------------
+Third-party attribution
+---------------------------------------------------------------------------
+
+The detection engine vendored in antiartex-core/ (its C runtime and the
+trained model file model/core-v1-k5.txt) is a modified copy of Tellbit,
+Copyright Bob Handzhiev (Kiboko Labs / Cerebral Consulting), licensed under the
+Apache License, Version 2.0 — both the code and the model weights.
+
+  Project:  Tellbit  —  https://github.com/pimteam/tellbit
+  Model:    https://huggingface.co/kibokolabs/tellbit
+  Vendored at upstream commit bd92a30d7980b3b1f152cf624be396160059f82d (v1.1.0)
+
+AntiArtex has modified it: an identity-mode / rescore change that re-keys
+sessions on client IP and re-scores a client every k requests; the model file
+was renamed to model/core-v1-k5.txt and model/thresholds.json relabelled
+("model": "core-v1"); and non-essential upstream files (packaging, docs, demo
+and Hugging Face assets) were removed from the vendored copy. The affected
+source files carry a "Modified by AntiArtex" notice, per Apache-2.0 section
+4(b). The original Apache-2.0 LICENSE is retained at antiartex-core/LICENSE.
+
+The product and its code otherwise refer to the engine by AntiArtex's own
+names (antiartex-core, the core engine); this NOTICE, the README and CLAUDE.md
+are where the upstream attribution is recorded.

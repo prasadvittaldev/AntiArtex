@@ -1,0 +1,87 @@
+# AntiArtex Docker deployment
+# ===========================
+# Three services sharing one access-log volume:
+#
+#   nginx      the protected web server. Serves a demo site and writes a
+#              combined-format access log to the shared nginx-logs volume.
+#   nginx-ui   the web dashboard (uozi/nginx-ui) for nginx: browse config,
+#              view the access/error logs, manage certs. Reads the same
+#              nginx-logs volume, so it shows the protected server's traffic.
+#   antiartex  the live monitor. Tails the shared access log and prints a
+#              verdict whenever a client looks like a scanner/agent. Runs in
+#              alert mode (observe only, never blocks).
+#
+# Quick start:
+#   cd deploy && docker compose up -d --build
+#   #  demo site :  http://localhost:8081/   (try http://localhost:8081/.env)
+#   #  nginx-ui  :  http://localhost:8080/    (first visit creates the admin)
+#   #  verdicts  :  docker compose logs -f antiartex
+#
+name: antiartex
+
+volumes:
+  nginx-logs:      # shared: nginx writes access.log here; nginx-ui + antiartex read it
+  nginx-ui-conf:   # nginx-ui's own /etc/nginx (it populates this on first run)
+  nginx-ui-data:   # nginx-ui application data (admin account, settings)
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: antiartex-nginx
+    restart: unless-stopped
+    volumes:
+      - ./nginx/demo.conf:/etc/nginx/conf.d/default.conf:ro
+      # nocopy: keep the image's access.log -> /dev/stdout symlink out of the
+      # empty volume so nginx creates a real file here that the others can read.
+      - type: volume
+        source: nginx-logs
+        target: /var/log/nginx
+        volume:
+          nocopy: true
+    ports:
+      - "8081:80"      # the protected demo site
+
+  nginx-ui:
+    image: uozi/nginx-ui:latest
+    container_name: antiartex-nginx-ui
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      - TZ=UTC
+      # Local demo: skip mandatory MFA so first-run setup is one step.
+      # Remove this (or set true) for anything internet-facing.
+      - NGINX_UI_AUTH_MFA_REQUIRED=false
+    volumes:
+      - nginx-ui-conf:/etc/nginx
+      - nginx-ui-data:/etc/nginx-ui
+      - type: volume            # shows the protected server's logs (read-only view)
+        source: nginx-logs
+        target: /var/log/nginx
+        volume:
+          nocopy: true
+    ports:
+      - "8080:9000"    # the nginx-ui web panel (container port 9000)
+    # The upstream example also mounts /var/run/docker.sock for in-UI upgrades.
+    # It is deliberately omitted: mounting the Docker socket gives the container
+    # root on the host. Upgrade by pulling a newer image instead.
+
+  antiartex:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: antiartex:local
+    container_name: antiartex-monitor
+    restart: unless-stopped
+    depends_on:
+      - nginx
+    volumes:
+      - type: volume            # read-only: the monitor only reads
+        source: nginx-logs
+        target: /var/log/nginx
+        read_only: true
+        volume:
+          nocopy: true
+    # alert mode = observe and report, never block. To block instead, see
+    # deploy/README.md (needs a writable deny file and an nginx reload hook).
+    command: ["monitor", "/var/log/nginx/access.log", "--mode", "alert", "--from-start"]

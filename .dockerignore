@@ -1,0 +1,18 @@
+# Build context for the antiartex monitor image: keep src, antiartex-core, and
+# packaging; drop everything heavy or irrelevant.
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+data/
+captures/
+lab/
+docs/
+checkpoints/
+*.safetensors
+# engine build output is produced inside the image, not copied in
+antiartex-core/build/
+antiartex-core/c/build/
+antiartex-core/stream/*.out
+antiartex-core/**/__pycache__

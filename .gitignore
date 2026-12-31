@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+captures/
+*.log
+!lab/logs/sample.log
+!tests/fixtures/*.log
+.superpowers/
+checkpoints/
+*.safetensors
+.pytest_cache/
+# antiartex-core: vendored source + model are tracked; build output is not
+antiartex-core/build/
+antiartex-core/c/build/
+antiartex-core/stream/*.out

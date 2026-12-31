@@ -1,0 +1,6 @@
+{
+"-7RfsmoBCue8G08E1FyY":{"referrer":"-","request":"ignored","method":"GET","resource":"/AJAX/d780f3cf8bf4e286eb6dec2f372f6d7870b6b08cb1e8e85885b70a3f4db98d9e","bytes":"491","response":"200","ip":"66.249.34.1","useragent":"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)","timestamp":"2018-02-28T22:00:01.000Z"},
+"-8RfsmoBCue8G08E1FyY":{"referrer":"-","request":"ignored","method":"GET","resource":"/Record/6e324aa5c04e928302b74721397b29ec63c506c44a308195c7c2c41ab4e1b748","bytes":"2048","response":"200","ip":"66.249.34.1","useragent":"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)","timestamp":"2018-02-28T22:00:05.000Z"},
+"97RfsmoBCue8G08E1FyY":{"referrer":"http://search.lib.auth.gr/Record/abc","request":"ignored","method":"GET","resource":"/Record/cf5286a234e3de2754866895d2f43dc73a1d0e6260918c95e10ca05df6ac72a3","bytes":"8952","response":"200","ip":"87.202.48.2","useragent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:58.0) Gecko/20100101 Firefox/132.0","timestamp":"2018-02-28T22:00:03.000Z"},
+"98RfsmoBCue8G08E1FyY":{"referrer":"-","request":"ignored","method":"GET","resource":"/","bytes":"490","response":"200","ip":"87.202.48.2","useragent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:58.0) Gecko/20100101 Firefox/132.0","timestamp":"2018-02-28T22:00:04.000Z"}
+}

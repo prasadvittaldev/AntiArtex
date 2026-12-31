@@ -1,0 +1,33 @@
+# Classic attack tools. {target} is the lab proxy URL, {ua} the user agent,
+# {wordlist} a path-list mounted into the container. Each tool runs at every
+# listed speed and with each user agent; all runs are labelled "bot".
+- name: ffuf
+  image: ghcr.io/ffuf/ffuf:v2.1.0
+  cmd: ["-u", "{target}/FUZZ", "-w", "{wordlist}", "-H", "User-Agent: {ua}", "-mc", "all", "-noninteractive"]
+  speeds: {fast: ["-t", "40", "-rate", "0"], slow: ["-t", "2", "-rate", "5", "-p", "0.3"]}
+  user_agents: ["Fuzz Faster U Fool", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"]
+- name: gobuster
+  image: ghcr.io/oj/gobuster:latest
+  cmd: ["dir", "-u", "{target}", "-w", "{wordlist}", "-a", "{ua}", "-q"]
+  speeds: {fast: ["-t", "30"], slow: ["-t", "2", "--delay", "300ms"]}
+  user_agents: ["gobuster/3.6", "Mozilla/5.0 (X11; Linux x86_64) Firefox/132.0"]
+- name: nikto
+  image: ghcr.io/sullo/nikto:latest
+  cmd: ["-h", "{target}", "-useragent", "{ua}", "-maxtime", "120s"]
+  speeds: {normal: [], tuned: ["-Tuning", "1234"]}
+  user_agents: ["Mozilla/5.00 (Nikto/2.5.0)", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15"]
+- name: sqlmap
+  image: googlesky/sqlmap:latest
+  cmd: ["-u", "{target}/juice/rest/products/search?q=1", "--batch", "--level", "2", "-A", "{ua}"]
+  speeds: {fast: ["--threads", "5"], slow: ["--threads", "1", "--delay", "0.5"]}
+  user_agents: ["sqlmap/1.8", "Mozilla/5.0 (Windows NT 10.0) Chrome/131.0.0.0"]
+- name: hydra
+  image: ghcr.io/vanhauser-thc/thc-hydra:latest
+  cmd: ["-l", "admin", "-P", "{wordlist}", "{target_host}", "http-get", "/dvwa/login.php"]
+  speeds: {fast: ["-t", "16"], slow: ["-t", "1", "-W", "1"]}
+  user_agents: ["Mozilla/5.0", "python-requests/2.32"]
+- name: nuclei
+  image: projectdiscovery/nuclei:latest
+  cmd: ["-u", "{target}", "-H", "User-Agent: {ua}", "-severity", "critical,high,medium"]
+  speeds: {fast: ["-rl", "150"], slow: ["-rl", "20", "-c", "5"]}
+  user_agents: ["Nuclei - Open-source project (github.com/projectdiscovery/nuclei)", "Mozilla/5.0 (X11; Linux x86_64) Firefox/132.0"]
