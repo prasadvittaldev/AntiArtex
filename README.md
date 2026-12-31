@@ -16,6 +16,20 @@ live tail that judges clients as traffic arrives and, optionally, blocks them
 
 ---
 
+## Demo
+
+[![AntiArtex explainer — detection, banning, framework coverage, nginx install](recordings/antiartex-explainer.gif)](recordings/antiartex-explainer.mp4)
+
+*Click the GIF for the full-quality MP4.* Every terminal segment is a real
+asciinema capture of the actual `antiartex` CLI. Scenes: **detection**
+(scanner / crawler → `yes`, real browser → `unsure`, never auto-banned) ·
+**live ban** (block-confirmed mode writes the nginx deny file) ·
+**framework coverage** (sqlmap · ffuf · Nikto · WPScan — it reads the log, not
+the tool) · **one-command nginx install**. The scripts that build this video are
+in [`recordings/build/`](recordings/build/).
+
+---
+
 ## Honest scope — read this first
 
 AntiArtex reads an nginx **access log**. An access log records the request line,
